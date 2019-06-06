@@ -1,0 +1,33 @@
+#Run code on model event 
+(`retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `restoring`, `restored`)
+See https://laravel.com/docs/5.8/eloquent#events for full list of events
+
+````
+class Post extends UxcrudModel
+{
+    public static function boot() {
+        parent::boot();
+
+        // Hook into the saved event which will fire after storing the data.
+        self::saved(function ($model) {
+            self::singleActivepost($model);
+        });
+    }
+
+    public static function singleActivePost($model) {
+        // If post is active de-active all other posts for this client
+        if ($model->active == 1) {
+            DB::table('post')
+                // only update posts for same client
+                ->where('client_id', $model->client_id)
+                // only update active posts
+                ->where('active', 1)
+                // leave current post active
+                ->where('id', '<>', $model->id)
+                // de-active
+                ->update(['active' => 0])
+            ;
+        }
+    }
+}
+````
