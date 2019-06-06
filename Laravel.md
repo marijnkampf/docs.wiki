@@ -1,3 +1,18 @@
+# Set default values on Model
+For simple values use:
+````
+protected $attributes = [
+    'subject' => 'Hello world'
+];
+````
+If you need to set a value from a function use:
+````
+public function __construct(array $attributes = []) {
+    $attributes['date'] = date('Y-m-d');
+    parent::__construct($attributes);
+}
+````
+
 # Run code on/after model event
 (`retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `restoring`, `restored`)
 See https://laravel.com/docs/5.8/eloquent#events for full list of events
