@@ -2,6 +2,8 @@
 (`retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `restoring`, `restored`)
 See https://laravel.com/docs/5.8/eloquent#events for full list of events
 
+## Example
+The example on this page will only allow for one active post.
 ````
 class Post extends UxcrudModel
 {
