@@ -1,4 +1,4 @@
-# Set default values on Model
+# Set default values for a model
 For simple values use:
 ````
 protected $attributes = [
