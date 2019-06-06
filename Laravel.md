@@ -1,4 +1,4 @@
-# Run code on model event
+# Run code on/after model event
 (`retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `restoring`, `restored`)
 See https://laravel.com/docs/5.8/eloquent#events for full list of events
 
