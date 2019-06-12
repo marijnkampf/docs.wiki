@@ -1,5 +1,10 @@
 # PHPStorm
 
+## Multiple cursors / carets
+Press and release `Ctrl`. Whilst holding down `Ctrl` use up or down arrow to add caret above or below current caret(s).
+
+https://www.jetbrains.com/help/rider/Multicursor.html
+
 ## PowerShell with PHPStorm
 In PHPStorm select `File > Settings` then search for Terminal or go to `Tools > Terminal`
 In **Application settings** change **Shell path** to `powershell`
